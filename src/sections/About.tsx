@@ -15,12 +15,13 @@ const funFacts = [
   '🎮 Occasional gamer',
 ];
 
-const TeamCard = ({ name, initials, role, summary, details, color }: { 
+const TeamCard = ({ name, initials, role, summary, details, image, color }: { 
   name: string, 
   initials: string, 
   role: string, 
   summary: string, 
   details: string[], 
+  image?: string,
   color?: string 
 }) => {
   const [flipped, setFlipped] = useState(false);
@@ -42,9 +43,13 @@ const TeamCard = ({ name, initials, role, summary, details, color }: {
           className="absolute inset-0 flex flex-col items-center justify-center rounded-2xl border border-border/50 bg-card/50 p-8 backdrop-blur-sm text-center"
           style={{ backfaceVisibility: 'hidden' }}
         >
-          <div className="mx-auto mb-4 flex h-24 w-24 items-center justify-center rounded-full bg-gradient-to-br from-primary/20 to-accent/20"
+          <div className="mx-auto mb-4 flex h-24 w-24 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-primary/20 to-accent/20"
                style={color ? { backgroundImage: `linear-gradient(to bottom right, ${color}, transparent)` } : {}}>
-            <span className="font-heading text-3xl font-bold text-gradient">{initials}</span>
+            {image ? (
+              <img src={image} alt={name} className="h-full w-full object-cover" />
+            ) : (
+              <span className="font-heading text-3xl font-bold text-gradient">{initials}</span>
+            )}
           </div>
           <h4 className="font-heading text-xl font-bold text-foreground">{name}</h4>
           <p className="text-sm font-mono text-primary mb-4">{role}</p>
@@ -62,9 +67,6 @@ const TeamCard = ({ name, initials, role, summary, details, color }: {
             {details.map((detail, i) => (
               <p key={i} className="text-xs text-muted-foreground leading-relaxed">{detail}</p>
             ))}
-          </div>
-          <div className="mt-6 flex gap-4">
-             {/* Dynamic links could go here if provided */}
           </div>
         </div>
       </div>
@@ -213,8 +215,8 @@ const About = () => {
                   style={{ backfaceVisibility: 'hidden' }}
                 >
                   <div className="text-center">
-                    <div className="mx-auto mb-4 flex h-32 w-32 items-center justify-center rounded-full bg-gradient-to-br from-primary/20 to-accent/20">
-                      <span className="font-heading text-5xl font-bold text-gradient">AB</span>
+                    <div className="mx-auto mb-4 flex h-32 w-32 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-primary/20 to-accent/20">
+                      <img src="/hero.png" alt="Profile" className="h-full w-full object-cover" />
                     </div>
                     <p className="font-heading text-lg font-semibold text-foreground">Akhil Babu S</p>
                     <p className="text-sm text-muted-foreground">Full Stack Developer</p>
@@ -267,6 +269,7 @@ const About = () => {
               initials="AB"
               role="Team Lead / Full Stack Developer"
               summary="Spearheading architecture, RESTful API design, and full-stack implementation across resilient systems."
+              image="/hero.png"
               details={[
                 "Expertise in MERN and Spring Boot",
                 "Scalable Architecture Design",

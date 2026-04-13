@@ -4,7 +4,7 @@ import { useParallax } from "@/hooks/useParallax";
 
 const projects = [
   {
-    title: "Threads Clone",
+    title: "Real-Time Chat Application",
     description:
       "Real-time chat platform using Socket.io and live video call with screen sharing for seamless communication.",
     tags: ["React", "Node.js", "Socket.io", "ZEGO Cloud"],
