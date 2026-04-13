@@ -1,0 +1,174 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 15% 4%;
+    --foreground: 0 0% 95%;
+    --card: 240 12% 8%;
+    --card-foreground: 0 0% 95%;
+    --popover: 240 12% 8%;
+    --popover-foreground: 0 0% 95%;
+    --primary: 258 85% 63%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 10% 14%;
+    --secondary-foreground: 0 0% 90%;
+    --muted: 240 8% 18%;
+    --muted-foreground: 240 5% 55%;
+    --accent: 187 100% 50%;
+    --accent-foreground: 240 15% 4%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 10% 18%;
+    --input: 240 10% 18%;
+    --ring: 258 85% 63%;
+    --radius: 0.75rem;
+
+    --gradient-primary: linear-gradient(135deg, hsl(258, 85%, 63%), hsl(187, 100%, 50%));
+    --gradient-glow: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), hsla(258, 85%, 63%, 0.15), transparent 40%);
+    --shadow-glow: 0 0 30px -5px hsla(258, 85%, 63%, 0.4);
+
+    --sidebar-background: 240 12% 6%;
+    --sidebar-foreground: 0 0% 90%;
+    --sidebar-primary: 258 85% 63%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 10% 14%;
+    --sidebar-accent-foreground: 0 0% 90%;
+    --sidebar-border: 240 10% 18%;
+    --sidebar-ring: 258 85% 63%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE/Edge */
+  }
+  body::-webkit-scrollbar {
+    display: none; /* Chrome/Safari/Opera */
+  }
+  /* Hide scrollbar for all elements */
+  * {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  *::-webkit-scrollbar {
+    display: none;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+  ::selection {
+    background: hsla(258, 85%, 63%, 0.3);
+    color: hsl(0, 0%, 100%);
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .font-mono-alt {
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .glass {
+    backdrop-filter: blur(20px) saturate(180%);
+    background: hsla(240, 12%, 8%, 0.7);
+  }
+  .dot-grid {
+    background-image: radial-gradient(hsla(258, 85%, 63%, 0.15) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+}
+
+/* Custom cursor hide */
+.cursor-none * {
+  cursor: none !important;
+}
+
+/* Shine effect on cards */
+.card-shine {
+  position: relative;
+  overflow: hidden;
+}
+.card-shine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    hsla(0, 0%, 100%, 0.05) 45%,
+    hsla(0, 0%, 100%, 0.1) 50%,
+    hsla(0, 0%, 100%, 0.05) 55%,
+    transparent 60%
+  );
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+}
+.card-shine:hover::after {
+  transform: translateX(100%);
+}
+
+/* Gradient hue rotation for project cards */
+@keyframes hueRotate {
+  0% { filter: hue-rotate(0deg); }
+  100% { filter: hue-rotate(360deg); }
+}
+
+/* Wave animation */
+@keyframes waveFloat {
+  0%, 100% { transform: translateY(0) translateX(0); }
+  25% { transform: translateY(-8px) translateX(5px); }
+  50% { transform: translateY(0) translateX(10px); }
+  75% { transform: translateY(8px) translateX(5px); }
+}
+
+/* Breathing pulse for scroll indicator */
+@keyframes breathe {
+  0%, 100% { transform: scaleY(1); opacity: 0.6; }
+  50% { transform: scaleY(1.3); opacity: 1; }
+}
+
+/* Loading screen circle shatter */
+@keyframes shatterOut {
+  0% { transform: rotate(var(--rot)) translateX(0); opacity: 1; }
+  100% { transform: rotate(var(--rot)) translateX(200px); opacity: 0; }
+}
+
+/* Marquee */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Ripple effect */
+@keyframes ripple {
+  0% { transform: scale(0); opacity: 0.5; }
+  100% { transform: scale(4); opacity: 0; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate3d(1, 1, 0, 0deg); }
+  50% { transform: translateY(-15px) rotate3d(1, 1, 0, 5deg); }
+}
+.btn-ripple {
+  position: relative;
+  overflow: hidden;
+}
+.btn-ripple .ripple-circle {
+  position: absolute;
+  border-radius: 50%;
+  background: hsla(0, 0%, 100%, 0.3);
+  animation: ripple 0.6s ease-out forwards;
+  pointer-events: none;
+}
